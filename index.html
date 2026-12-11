@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gabriel Okwiri Odhiambo | Programming Portfolio</title>
+  <style>
+    :root { --navy: #0f2544; --navy-light: #1c365d; --bg: #f3f6fa; --card: #ffffff; --text: #111827; --muted: #6b7280; --gold: #eab308; --border: #e5e7eb; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); display: flex; min-height: 100vh; }
+    .sidebar { width: 250px; background: var(--navy); color: #fff; display: flex; flex-direction: column; justify-content: space-between; padding: 20px 16px; position: fixed; height: 100vh; transition: transform 0.3s ease; z-index: 100; }
+    .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+    .brand-badge { background: var(--gold); color: var(--navy); font-weight: 800; width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+    .nav-label { font-size: 11px; letter-spacing: 0.08em; color: #94a3b8; margin: 14px 0 8px 10px; }
+    .nav-item { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 10px; color: #e2e8f0; cursor: pointer; font-size: 14px; margin-bottom: 4px; }
+    .nav-item.active, .nav-item:hover { background: var(--navy-light); color: #fff; }
+    .sidebar-footer { font-size: 12px; color: #94a3b8; border-top: 1px solid #1e3a5f; padding-top: 12px; }
+    .main { flex: 1; margin-left: 250px; padding: 18px 22px; max-width: 1050px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; background: var(--card); padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 20px; }
+    .menu-btn { display: none; background: #f1f5f9; border: none; padding: 8px 10px; border-radius: 8px; font-size: 18px; cursor: pointer; }
+    .user-pill { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 13px; }
+    .avatar { background: #e2e8f0; color: var(--navy); width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+    .hero h1 { font-size: 24px; margin-bottom: 6px; }
+    .hero p { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
+    .btn-primary { background: var(--gold); color: #111827; border: none; padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; margin-bottom: 20px; }
+    .btn-outline { background: #f8fafc; border: 1px solid var(--border); padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; display: flex; justify-content: space-between; align-items: center; }
+    .stat-label { font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+    .stat-val { font-size: 22px; font-weight: 800; }
+    .stat-icon { background: #f1f5f9; width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+    .card-box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 18px; }
+    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .info-row { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .info-row strong { display: block; font-size: 14px; }
+    .info-row span { font-size: 13px; color: var(--muted); }
+    .badge { background: #f1f5f9; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+    .skills-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill-tag { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; }
+    .item-card { border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 10px; }
+    .item-card h4 { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 15px; }
+    .item-card p { font-size: 13px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(15, 37, 68, 0.5); align-items: center; justify-content: center; z-index: 200; padding: 16px; }
+    .modal.open { display: flex; }
+    .modal-content { background: #fff; padding: 20px; border-radius: 14px; width: 100%; max-width: 400px; }
+    .modal-content h3 { margin-bottom: 12px; }
+    .modal-content input, .modal-content select, .modal-content textarea { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 10px; font-size: 14px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+    footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 20px; }
+    @media (max-width: 768px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .main { margin-left: 0; padding: 14px; }
+      .menu-btn { display: inline-block; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div>
+      <div class="brand">
+        <div class="brand-badge">GO</div>
+        <div><div style="font-size:14px;font-weight:700;">Programming Portfolio</div><div style="font-size:12px;color:#cbd5e1;">Developer Dashboard</div></div>
+      </div>
+      <div class="nav-label">WORKSPACE</div>
+      <div class="nav-item active" onclick="showTab('overview', this)">⊞ Overview</div>
+      <div class="nav-item" onclick="showTab('projects', this)">⌘ Coding Projects</div>
+      <div class="nav-item" onclick="showTab('assignments', this)">📄 Lab Assignments</div>
+      <div class="nav-item" onclick="showTab('certificates', this)">♜ Certifications</div>
+      <div class="nav-label">SETTINGS</div>
+      <div class="nav-item" onclick="exportData()">⚙ Export JSON</div>
+    </div>
+    <div class="sidebar-footer">BSc. Computer Technology<br><strong style="color:#fff;">Multimedia University of Kenya</strong></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+        <strong id="pageTitle">Overview</strong>
+      </div>
+      <div class="user-pill"><span>Gabriel Okwiri Odhiambo</span><div class="avatar">GO</div></div>
+    </header>
+
+    <section id="tab-overview">
+      <div class="hero">
+        <h1>Welcome back, Gabriel Okwiri Odhiambo 👋</h1>
+        <p>CIT-222-075/2026 · Bachelor of Science in Computer Technology</p>
+        <button class="btn-primary" onclick="openAddModal('project')">+ Add coding project</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card"><div><div class="stat-label">CODING PROJECTS</div><div class="stat-val" id="countProjects">2</div></div><div class="stat-icon">⌘</div></div>
+        <div class="stat-card"><div><div class="stat-label">LAB ASSIGNMENTS</div><div class="stat-val" id="countAssignments">2</div></div><div class="stat-icon">📄</div></div>
+        <div class="stat-card"><div><div class="stat-label">LANGUAGES</div><div class="stat-val">4</div></div><div class="stat-icon">{}</div></div>
+        <div class="stat-card"><div><div class="stat-label">STATUS</div><div class="stat-val" style="font-size:18px;">Active</div></div><div class="stat-icon">✓</div></div>
+      </div>
+
+      <div class="card-box">
+        <div class="card-header"><h3>Technical Stack & Skills</h3></div>
+        <div class="skills-wrap">
+          <span class="skill-tag">C Programming</span>
+          <span class="skill-tag">Data Types & Control Structures</span>
+          <span class="skill-tag">Functions & Algorithms</span>
+          <span class="skill-tag">Pseudocode & Flowcharts</span>
+          <span class="skill-tag">HTML5</span>
+          <span class="skill-tag">CSS3</span>
+          <span class="skill-tag">JavaScript</span>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <div class="card-header"><h3>Featured coding projects</h3><button class="btn-outline" onclick="showTab('projects')">View all</button></div>
+        <div id="recentProjectsList"></div>
+      </div>
+
+      <div class="card-box">
+        <div class="card-header"><h3>Student developer profile</h3></div>
+        <div class="info-row"><div><strong>Gabriel Okwiri Odhiambo</strong><span>Full Name</span></div><span class="badge">Degree</span></div>
+        <div class="info-row"><div><strong>CIT-222-075/2026</strong><span>Registration Number</span></div></div>
+        <div class="info-row"><div><strong>Bachelor of Science in Computer Technology</strong><span>Course / Program</span></div></div>
+        <div class="info-row"><div><strong>Multimedia University of Kenya</strong><span>University</span></div></div>
+        <div class="info-row"><div><strong>okwirigabriel2007@gmail.com</strong><span>Contact Email</span></div></div>
+      </div>
+    </section>
+
+    <section id="tab-list" style="display:none;">
+      <div class="card-box">
+        <div class="card-header"><h3 id="listHeading">Items</h3><button class="btn-primary" style="margin:0;" id="listAddBtn">+ Add New</button></div>
+        <div id="fullItemList"></div>
+      </div>
+    </section>
+
+    <footer>© 2026 Gabriel Okwiri Odhiambo · CIT-222-075/2026 · Multimedia University of Kenya</footer>
+  </main>
+
+  <div class="modal" id="addModal">
+    <div class="modal-content">
